@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Tanakh (KPV)</title>
 <meta name="description" content="Read the KPV Tanakh one chapter at a time, with each Hebrew verse followed by its p’shat English translation.">
+<meta property="og:title" content="The Tanakh (KPV)">
+<meta property="og:description" content="Read the Hebrew text and p’shat English translation together, one chapter at a time. Free to read online or offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kpv-tanakh.github.io/">
+<meta property="og:image" content="https://kpv-tanakh.github.io/cover.jpg">
+<meta property="og:image:alt" content="The green and gold cover of the KPV Tanakh">
 <meta name="theme-color" content="#0c3836">
 <meta name="apple-mobile-web-app-title" content="KPV">
 
@@ -39,21 +45,35 @@ header{background:#0c3836;color:#fff9e8;padding-top:env(safe-area-inset-top);bor
 #find{margin-left:auto;border:1px solid #ffffff4d;border-radius:8px;height:41px;padding:0 12px;color:#f8f6e9dc;background:#ffffff09;min-width:300px}
 kbd{font:inherit;border:1px solid #ffffff52;padding:0 7px;border-radius:4px;margin-left:auto;font-size:.85rem}
 #prefs{font:1.45rem var(--serif);min-width:40px}
+#copyKpv{width:100%;min-height:46px}
+#panelBody #copyStatus:empty{display:none}
 h1,h2,h3{font:normal 2rem/1.15 var(--serif);color:var(--green);letter-spacing:-.018em}
 .hero{background:radial-gradient(ellipse 32% 100% at 16% 50%,#bfa77520,transparent),var(--wash);border-bottom:1px solid var(--line)}
 .intro{display:grid;grid-template-columns:30% 1fr;column-gap:6%;padding:46px 0 45px;align-content:center}
 #cover{grid-row:span 2;position:relative;justify-self:center;align-self:center;width:min(90%,275px);transform:perspective(1200px) rotateY(6deg);border-radius:3px 6px 6px 3px;box-shadow:inset 2px 0 3px #0006,1px 2px #d4c6a8,2px 4px #ebe4d2,2px 6px #0c3836,2px 7px 8px #27231525,8px 18px 29px #33270738;cursor:zoom-in}
 #cover:before{position:absolute;content:'';inset:0;border-radius:inherit;background:linear-gradient(90deg,#0004,transparent 1%,#ffffff1c 2%,#0003 3.5%,transparent 4.5%)}
 #cover img{display:block;border-radius:inherit;width:100%;height:auto}
-.download{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:500;font-size:.95rem;color:var(--green);min-height:44px;grid-column:1;justify-self:center;margin-top:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.download-area{grid-column:1;align-self:start;text-align:center;margin-top:14px}
+.download,.phone-guide{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:.95rem;color:var(--green);flex-wrap:wrap}
+.download{width:100%;font-weight:500}
+.phone-guide{font-size:.9rem;text-underline-offset:4px}
+.phone-guide:hover,.phone-guide:focus-visible{text-decoration:underline}
+.phone-guide svg{color:var(--gold)}
+@media(min-width:761px) and (max-width:950px){.phone-guide svg{display:none}.download-area{margin-top:12px}.phone-guide{margin-top:4px}}
 .download small{font-size:.86rem;font-weight:400;color:var(--muted)}
-@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download{grid-row:3;align-self:start;flex-wrap:wrap;gap:4px 8px}.download small{width:100%;text-align:center}}
-.download{text-decoration:none}
+@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download-area{grid-row:3}}
 #downloadTitle{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 #panelBody .offline-main{margin:0 0 16px;color:var(--ink)}
 .offline-box .solid{display:block;width:100%;margin:12px 0;min-height:48px}
 .offline-box progress{width:100%;height:16px;accent-color:var(--green)}
-.offline-box .phone-tip{padding:13px 15px;margin:14px 0;border-left:3px solid var(--accent);background:var(--wash);font-size:.96rem}
+.phone-tip{margin:12px 0 16px;padding:0 14px;border-left:3px solid var(--accent);background:var(--wash);font-size:1rem}
+.phone-tip summary{padding:12px 0;cursor:pointer;font-weight:600;color:var(--green)}
+.phone-tip ol{padding:0 0 16px 1.5em;margin:12px 0 0}
+.phone-tip li+li{margin-top:9px}
+.phone-tip li::marker{color:var(--gold);font-weight:600}
+.phone-tip strong{color:var(--green);font-weight:600}
+.phone-tabs{display:flex;gap:5px}
+.phone-tabs button{flex:1;min-height:44px;background:var(--paper)}
 .offline-box .alt-file{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border-top:1px solid var(--line);color:var(--green);min-height:52px;padding:10px 0}
 .alt-file small{font-size:.88rem;color:var(--muted)}
 .offline-box .alt-file span{text-decoration:underline;text-underline-offset:3px}
@@ -132,15 +152,22 @@ dialog::backdrop{background:#061c19a3}
  #resume:hover,.solid:hover{background:#19635c}
  .paging a:hover,.save-row a:hover{text-decoration:underline}
 }
-@media(max-width:950px){
+@media(max-width:1050px){
  .bar{gap:19px}.logo{margin-right:6px}
  #find{min-width:0}kbd{display:none}
+}
+@media(max-width:895px){
+ #shareKpv span{display:none}
+ #shareKpv{width:40px}
+ #shareKpv svg{width:22px;height:22px}
+}
+@media(max-width:950px){
  .intro{grid-template-columns:27% 1fr;gap:0 4%;padding:32px 0}
  #cover{width:96%}#description{font-size:1.02rem}
  #groups{gap:3%}.book{gap:5px}
 }
 @media(max-width:760px){
- .bar{height:60px;gap:13px}.bar button,.bar a{min-width:38px}
+ .bar{height:60px;gap:clamp(4px,calc(10vw - 31px),13px)}.bar button,.bar a{min-width:38px}
  .logo{font-size:1.54rem;margin-right:3px}.logo svg{width:27px}
  #find{padding:0;border:none;background:none;margin-left:auto}#find span,#saved span{display:none}
  #saved svg,#find svg{width:22px;height:22px}
@@ -154,7 +181,7 @@ dialog::backdrop{background:#061c19a3}
  #about[aria-expanded=true] svg{transform:rotate(180deg)}
  #description{display:none;grid-column:1/-1;padding-top:28px;font-size:1.08rem}
  #description.expanded{display:block}
- .download{grid-column:1/-1;margin:19px 0 -13px;border-top:1px solid var(--line);width:100%;padding-top:8px;flex-wrap:wrap}
+ .download-area{grid-column:1/-1;margin:19px 0 -15px;border-top:1px solid var(--line);padding-top:6px}
  #library{padding:24px 0 44px}
  .library-top{gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:22px}
  .library-top h2{font-size:1.5rem}
@@ -174,11 +201,13 @@ dialog::backdrop{background:#061c19a3}
  #panelBody{padding:16px}.panelHead{padding:8px 8px 8px 16px}
 }
 @media(max-width:370px){.bar{gap:6px}.bar .logo{gap:5px}.intro{grid-template-columns:22% 1fr;column-gap:4%}#pick{font-size:1rem}.library-top h2{font-size:1.26rem}#resume{padding:10px}}
+@media(max-width:359px){.logo svg{display:none}.bar{gap:4px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
 <symbol id="openbook" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5 3.4 1.5 4v15c4-1 7-.5 10.5 1.5C15.5 18.5 19 18 22.5 19V4C19 3.4 15 3.8 12 6v14.5"/></symbol>
 <symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.4L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 10H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V11a1 1 0 0 0-1-1h-2"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -187,6 +216,7 @@ dialog::backdrop{background:#061c19a3}
 <a href="#home" class="logo" aria-label="KPV home"><svg><use href="#openbook"/></svg>KPV</a>
 <a class="nav-item" id="allbooks" href="#books">Books</a>
 <button class="nav-item" id="saved" aria-label="Bookmarks"><svg><use href="#mark"/></svg><span>Bookmarks</span></button>
+<button class="nav-item" id="shareKpv" aria-label="Share KPV" title="Share KPV"><svg aria-hidden="true"><use href="#shareIcon"/></svg><span>Share KPV</span></button>
 <button id="find" aria-label="Find a book or passage"><svg><use href="#search"/></svg><span>Find a book or passage</span><kbd>/</kbd></button>
 <button id="prefs" aria-label="Reading settings" title="Reading settings">Aa</button>
 </nav></header>
@@ -1209,6 +1239,35 @@ function show(title,html,focus){
   (focus?$(focus):$('#dismiss')).focus({preventScroll:true});
 }
 $('#dismiss').onclick=()=>panel.close();
+// Share only the public homepage, even from a bookmark or the downloaded reader.
+const publicLink=$('meta[property="og:url"]').content;
+$('#shareKpv').onclick=async()=>{
+  if(typeof navigator.share==='function'){
+    try{
+      await navigator.share({title:'The Tanakh (KPV)',url:publicLink});
+      return;
+    }catch(error){
+      if(error.name==='AbortError')return;
+    }
+  }
+  show('Share KPV','<p>Share the free Hebrew and English reader with anyone.</p>'+
+    '<input id="shareUrl" type="text" readonly aria-label="KPV website address">'+
+    '<button class="solid" id="copyKpv">Copy link</button><p id="copyStatus" role="status"></p>');
+  const field=$('#shareUrl'),status=$('#copyStatus');
+  field.value=publicLink;
+  field.onclick=()=>field.select();
+  $('#copyKpv').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(publicLink);
+      status.textContent='Link copied. Paste it into a message or email.';
+    }catch{
+      field.focus();
+      field.select();
+      field.setSelectionRange(0,field.value.length);
+      status.textContent='Use Copy on the selected link, then paste it into a message or email.';
+    }
+  };
+};
 panel.addEventListener('click',e=>{
   if(e.target===panel){
     const r=panel.getBoundingClientRect();
@@ -1376,6 +1435,7 @@ async function route(){
       $('#resume').textContent='Resume '+label(last.b,last.n,last.v);
     }
     if(hash==='#books')$('#library').scrollIntoView();
+    else if(hash==='#install'&&kpvLocal.openGuide)kpvLocal.openGuide();
     else if(hash&&hash!=='#home')notify('Passage unavailable. Choose a book.');
     return;
   }

@@ -23,6 +23,8 @@ header{background:#0c3836;color:#fff9e8;padding-top:env(safe-area-inset-top);bor
 #find{margin-left:auto;border:1px solid #ffffff4d;border-radius:8px;height:41px;padding:0 12px;color:#f8f6e9dc;background:#ffffff09;min-width:300px}
 kbd{font:inherit;border:1px solid #ffffff52;padding:0 7px;border-radius:4px;margin-left:auto;font-size:.85rem}
 #prefs{font:1.45rem var(--serif);min-width:40px}
+#copyKpv{width:100%;min-height:46px}
+#panelBody #copyStatus:empty{display:none}
 h1,h2,h3{font:normal 2rem/1.15 var(--serif);color:var(--green);letter-spacing:-.018em}
 .hero{background:radial-gradient(ellipse 32% 100% at 16% 50%,#bfa77520,transparent),var(--wash);border-bottom:1px solid var(--line)}
 .intro{display:grid;grid-template-columns:30% 1fr;column-gap:6%;padding:46px 0 45px;align-content:center}
@@ -128,15 +130,22 @@ dialog::backdrop{background:#061c19a3}
  #resume:hover,.solid:hover{background:#19635c}
  .paging a:hover,.save-row a:hover{text-decoration:underline}
 }
-@media(max-width:950px){
+@media(max-width:1050px){
  .bar{gap:19px}.logo{margin-right:6px}
  #find{min-width:0}kbd{display:none}
+}
+@media(max-width:895px){
+ #shareKpv span{display:none}
+ #shareKpv{width:40px}
+ #shareKpv svg{width:22px;height:22px}
+}
+@media(max-width:950px){
  .intro{grid-template-columns:27% 1fr;gap:0 4%;padding:32px 0}
  #cover{width:96%}#description{font-size:1.02rem}
  #groups{gap:3%}.book{gap:5px}
 }
 @media(max-width:760px){
- .bar{height:60px;gap:13px}.bar button,.bar a{min-width:38px}
+ .bar{height:60px;gap:clamp(4px,calc(10vw - 31px),13px)}.bar button,.bar a{min-width:38px}
  .logo{font-size:1.54rem;margin-right:3px}.logo svg{width:27px}
  #find{padding:0;border:none;background:none;margin-left:auto}#find span,#saved span{display:none}
  #saved svg,#find svg{width:22px;height:22px}
@@ -170,3 +179,4 @@ dialog::backdrop{background:#061c19a3}
  #panelBody{padding:16px}.panelHead{padding:8px 8px 8px 16px}
 }
 @media(max-width:370px){.bar{gap:6px}.bar .logo{gap:5px}.intro{grid-template-columns:22% 1fr;column-gap:4%}#pick{font-size:1rem}.library-top h2{font-size:1.26rem}#resume{padding:10px}}
+@media(max-width:359px){.logo svg{display:none}.bar{gap:4px}}

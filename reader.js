@@ -38,6 +38,35 @@ function show(title,html,focus){
   (focus?$(focus):$('#dismiss')).focus({preventScroll:true});
 }
 $('#dismiss').onclick=()=>panel.close();
+// Share only the public homepage, even from a bookmark or the downloaded reader.
+const publicLink=$('meta[property="og:url"]').content;
+$('#shareKpv').onclick=async()=>{
+  if(typeof navigator.share==='function'){
+    try{
+      await navigator.share({title:'The Tanakh (KPV)',url:publicLink});
+      return;
+    }catch(error){
+      if(error.name==='AbortError')return;
+    }
+  }
+  show('Share KPV','<p>Share the free Hebrew and English reader with anyone.</p>'+
+    '<input id="shareUrl" type="text" readonly aria-label="KPV website address">'+
+    '<button class="solid" id="copyKpv">Copy link</button><p id="copyStatus" role="status"></p>');
+  const field=$('#shareUrl'),status=$('#copyStatus');
+  field.value=publicLink;
+  field.onclick=()=>field.select();
+  $('#copyKpv').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(publicLink);
+      status.textContent='Link copied. Paste it into a message or email.';
+    }catch{
+      field.focus();
+      field.select();
+      field.setSelectionRange(0,field.value.length);
+      status.textContent='Use Copy on the selected link, then paste it into a message or email.';
+    }
+  };
+};
 panel.addEventListener('click',e=>{
   if(e.target===panel){
     const r=panel.getBoundingClientRect();
