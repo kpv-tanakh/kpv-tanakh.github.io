@@ -29,15 +29,27 @@ h1,h2,h3{font:normal 2rem/1.15 var(--serif);color:var(--green);letter-spacing:-.
 #cover{grid-row:span 2;position:relative;justify-self:center;align-self:center;width:min(90%,275px);transform:perspective(1200px) rotateY(6deg);border-radius:3px 6px 6px 3px;box-shadow:inset 2px 0 3px #0006,1px 2px #d4c6a8,2px 4px #ebe4d2,2px 6px #0c3836,2px 7px 8px #27231525,8px 18px 29px #33270738;cursor:zoom-in}
 #cover:before{position:absolute;content:'';inset:0;border-radius:inherit;background:linear-gradient(90deg,#0004,transparent 1%,#ffffff1c 2%,#0003 3.5%,transparent 4.5%)}
 #cover img{display:block;border-radius:inherit;width:100%;height:auto}
-.download{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:500;font-size:.95rem;color:var(--green);min-height:44px;grid-column:1;justify-self:center;margin-top:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.download-area{grid-column:1;align-self:start;text-align:center;margin-top:14px}
+.download,.phone-guide{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:.95rem;color:var(--green);flex-wrap:wrap}
+.download{width:100%;font-weight:500}
+.phone-guide{font-size:.9rem;text-underline-offset:4px}
+.phone-guide:hover,.phone-guide:focus-visible{text-decoration:underline}
+.phone-guide svg{color:var(--gold)}
+@media(min-width:761px) and (max-width:950px){.phone-guide svg{display:none}.download-area{margin-top:12px}.phone-guide{margin-top:4px}}
 .download small{font-size:.86rem;font-weight:400;color:var(--muted)}
-@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download{grid-row:3;align-self:start;flex-wrap:wrap;gap:4px 8px}.download small{width:100%;text-align:center}}
-.download{text-decoration:none}
+@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download-area{grid-row:3}}
 #downloadTitle{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 #panelBody .offline-main{margin:0 0 16px;color:var(--ink)}
 .offline-box .solid{display:block;width:100%;margin:12px 0;min-height:48px}
 .offline-box progress{width:100%;height:16px;accent-color:var(--green)}
-.offline-box .phone-tip{padding:13px 15px;margin:14px 0;border-left:3px solid var(--accent);background:var(--wash);font-size:.96rem}
+.phone-tip{margin:12px 0 16px;padding:0 14px;border-left:3px solid var(--accent);background:var(--wash);font-size:1rem}
+.phone-tip summary{padding:12px 0;cursor:pointer;font-weight:600;color:var(--green)}
+.phone-tip ol{padding:0 0 16px 1.5em;margin:12px 0 0}
+.phone-tip li+li{margin-top:9px}
+.phone-tip li::marker{color:var(--gold);font-weight:600}
+.phone-tip strong{color:var(--green);font-weight:600}
+.phone-tabs{display:flex;gap:5px}
+.phone-tabs button{flex:1;min-height:44px;background:var(--paper)}
 .offline-box .alt-file{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border-top:1px solid var(--line);color:var(--green);min-height:52px;padding:10px 0}
 .alt-file small{font-size:.88rem;color:var(--muted)}
 .offline-box .alt-file span{text-decoration:underline;text-underline-offset:3px}
@@ -138,7 +150,7 @@ dialog::backdrop{background:#061c19a3}
  #about[aria-expanded=true] svg{transform:rotate(180deg)}
  #description{display:none;grid-column:1/-1;padding-top:28px;font-size:1.08rem}
  #description.expanded{display:block}
- .download{grid-column:1/-1;margin:19px 0 -13px;border-top:1px solid var(--line);width:100%;padding-top:8px;flex-wrap:wrap}
+ .download-area{grid-column:1/-1;margin:19px 0 -15px;border-top:1px solid var(--line);padding-top:6px}
  #library{padding:24px 0 44px}
  .library-top{gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:22px}
  .library-top h2{font-size:1.5rem}

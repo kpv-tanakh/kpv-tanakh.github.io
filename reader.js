@@ -205,6 +205,7 @@ async function route(){
       $('#resume').textContent='Resume '+label(last.b,last.n,last.v);
     }
     if(hash==='#books')$('#library').scrollIntoView();
+    else if(hash==='#install'&&kpvLocal.openGuide)kpvLocal.openGuide();
     else if(hash&&hash!=='#home')notify('Passage unavailable. Choose a book.');
     return;
   }

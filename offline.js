@@ -4,6 +4,7 @@ const kpvLocal=(()=>{
   const storeName='chapters';
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||
     (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/i.test(navigator.userAgent);
   const installed=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   const available=window.isSecureContext&&'serviceWorker' in navigator&&'indexedDB' in window&&'caches' in window;
   let connection,registration,saved=false,busy=false,status='',problem=false;
@@ -118,22 +119,55 @@ const kpvLocal=(()=>{
       if(!panel.open)notify(saved&&!problem?'Ready offline':'Download incomplete');
     }
   }
-  function open(){
-    const tip=ios&&!installed()?'<div class="phone-tip"><b>For the iPhone or iPad Home Screen</b><br>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown and tap Add. Open the KPV icon and save the chapters there. Each copy saves its own books.</div>':'';
-    if(!available)status='Offline storage is unavailable here. Open the reader in Safari or use a file below.';
+  function guide(expanded){
+    return `<details class="phone-tip" ${expanded?'open':''}>
+      <summary>How to install on your phone</summary>
+      <div class="phone-tabs" role="group" aria-label="Choose your device">
+        <button class="option" data-phone="apple" aria-controls="phoneSteps">iPhone / iPad</button>
+        <button class="option" data-phone="android" aria-controls="phoneSteps">Android</button>
+      </div>
+      <ol id="phoneSteps" aria-live="polite"></ol>
+    </details>`;
+  }
+  function selectPhone(device){
+    const steps=device==='android'?[
+      'Open <strong>kpv-tanakh.github.io</strong> in <strong>Chrome</strong>.',
+      'Tap <strong>⋮</strong>, then <strong>Install and create shortcut</strong> or <strong>Add to Home screen</strong>.',
+      'Tap <strong>Install</strong> or <strong>Add</strong>.'
+    ]:[
+      'Open <strong>kpv-tanakh.github.io</strong> in <strong>Safari</strong>.',
+      'Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.',
+      'Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.'
+    ];
+    steps.push(
+      'While online, tap the new <strong>KPV</strong> icon on your Home Screen.',
+      'Tap <strong>Download the KPV</strong>, then <strong>Save all 929 chapters</strong>.',
+      'Wait for <strong>Ready offline</strong>.'
+    );
+    for(const button of all('[data-phone]'))button.setAttribute('aria-pressed',button.dataset.phone===device);
+    $('#phoneSteps').innerHTML=steps.map(text=>'<li>'+text+'</li>').join('');
+  }
+  function open(explicit=false){
+    const tip=guide(explicit||((ios||android)&&!installed()&&!saved));
+    if(!available)status='Offline storage is unavailable here. Try Safari or Chrome, or use a file below.';
     else if(!busy&&!problem)status=saved?'All 929 chapters are saved here. You can read without internet.':'';
     show('Read offline','<div id="downloadBox" class="offline-box">'+
-      '<p class="offline-main">Scroll through a whole chapter at a time, just as you do online. Save all 40 books on this device (about 9 MB).</p>'+
+      '<p class="offline-main">Save all 40 books (about 9 MB) to read without internet.</p>'+
       tip+'<p id="saveStatus" role="status"></p><progress id="saveProgress" aria-label="Saving chapters" hidden></progress>'+
       '<a class="solid" id="readLocal" hidden></a><button id="saveAll" class="solid"></button>'+
       '<h3>Download a file</h3>'+
       '<a class="alt-file" href="KPV-Reader.html" download="KPV-Reader.html"><span>Reader for computers</span><small>HTML · 9 MB</small></a>'+
       '<a class="alt-file" href="KPV-Tanakh.epub?v=2" download="KPV-Tanakh.epub"><span>Apple Books edition</span><small>EPUB · 4 MB</small></a></div>');
     $('#saveAll').onclick=download;
+    selectPhone(android?'android':'apple');
+    for(const button of all('[data-phone]'))button.onclick=()=>selectPhone(button.dataset.phone);
     refresh();
   }
   async function init(){
-    $('#downloads').onclick=open;
+    $('#downloads').onclick=()=>open();
+    panel.addEventListener('close',()=>{
+      if(!panel.open&&location.hash==='#install')history.replaceState(null,'',location.pathname+location.search);
+    });
     if(!available)return;
     try{
       install();
@@ -144,5 +178,5 @@ const kpvLocal=(()=>{
       }
     }catch{/* Browsing online remains available even when storage is blocked. */}
   }
-  return {get,init};
+  return {get,init,openGuide:()=>open(true)};
 })();

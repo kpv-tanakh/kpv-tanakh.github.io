@@ -1,7 +1,7 @@
 'use strict';
 // The reader shell is small. Chapters are saved separately, only on request.
-const cacheName='kpv-shell-3';
-const shell=['./','style.css?v=3','catalog.js?v=3','offline.js?v=3','reader.js?v=3',
+const cacheName='kpv-shell-4';
+const shell=['./','style.css?v=4','catalog.js?v=3','offline.js?v=4','reader.js?v=4',
   'app.webmanifest','cover.jpg','kpv-180.png','kpv-192.png','kpv-512.png'];
 const base=self.registration.scope;
 const files=new Set(shell.map(path=>new URL(path,base).href));
