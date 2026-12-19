@@ -1,7 +1,7 @@
 'use strict';
 // The reader shell is small. Chapters are saved separately, only on request.
-const cacheName='kpv-shell-5';
-const shell=['./','style.css?v=5','catalog.js?v=3','offline.js?v=4','reader.js?v=5',
+const cacheName='kpv-shell-6';
+const shell=['./','style.css?v=5','catalog.js?v=6','offline.js?v=6','reader.js?v=6',
   'app.webmanifest','cover.jpg','kpv-180.png','kpv-192.png','kpv-512.png'];
 const base=self.registration.scope;
 const files=new Set(shell.map(path=>new URL(path,base).href));
@@ -19,6 +19,12 @@ self.addEventListener('fetch',event=>{
   const req=event.request;
   if(req.method!=='GET')return;
   const u=new URL(req.url);
+  // Tabs still running a previous reader may request the former chapter paths.
+  if(u.href.startsWith(base+'text/ISA')&&/\/ISA[12]\/\d+\.json$/.test(u.pathname)){
+    u.pathname=u.pathname.replace(/\/ISA[12]\//,'/ISA/');
+    event.respondWith(fetch(u.href));
+    return;
+  }
   u.hash='';
   if(req.mode==='navigate')u.search='';
   const url=u.href===base+'index.html'?base:u.href;

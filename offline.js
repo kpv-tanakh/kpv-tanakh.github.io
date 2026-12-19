@@ -32,11 +32,17 @@ const kpvLocal=(()=>{
       const [code,n]=key.split('/');
       if(n&&lastBook?.code===code)return lastBook.rows[n];
       const database=await db();
-      const value=await new Promise((resolve,reject)=>{
-        const req=database.transaction(storeName).objectStore(storeName).get(code);
+      const lookup=id=>new Promise((resolve,reject)=>{
+        const req=database.transaction(storeName).objectStore(storeName).get(id);
         req.onerror=()=>reject(req.error);
         req.onsuccess=()=>resolve(req.result);
       });
+      let value=await lookup(code);
+      // Earlier offline saves kept Isaiah in two records, already numbered 1–66.
+      if(!value&&code==='ISA'){
+        const [first,second]=await Promise.all([lookup('ISA1'),lookup('ISA2')]);
+        if(first&&second)value={...first,...second};
+      }
       if(!n||!value)return value;
       lastBook={code,rows:value};
       return value[n];
@@ -96,7 +102,7 @@ const kpvLocal=(()=>{
     refresh();
     try{
       if(!await shellReady())throw Error('reader unavailable');
-      const response=await fetch('kpv-text.json?v=1',{cache:'no-store'});
+      const response=await fetch('kpv-text.json?v=2',{cache:'no-store'});
       if(!response.ok)throw Error('download');
       const data=await response.json();
       status='Checking and saving all 929 chapters…';
@@ -152,12 +158,12 @@ const kpvLocal=(()=>{
     if(!available)status='Offline storage is unavailable here. Try Safari or Chrome, or use a file below.';
     else if(!busy&&!problem)status=saved?'All 929 chapters are saved here. You can read without internet.':'';
     show('Read offline','<div id="downloadBox" class="offline-box">'+
-      '<p class="offline-main">Save all 40 books (about 9 MB) to read without internet.</p>'+
+      '<p class="offline-main">Save all '+books.length+' books (about 9 MB) to read without internet.</p>'+
       tip+'<p id="saveStatus" role="status"></p><progress id="saveProgress" aria-label="Saving chapters" hidden></progress>'+
       '<a class="solid" id="readLocal" hidden></a><button id="saveAll" class="solid"></button>'+
       '<h3>Download a file</h3>'+
-      '<a class="alt-file" href="KPV-Reader.html" download="KPV-Reader.html"><span>Reader for computers</span><small>HTML · 9 MB</small></a>'+
-      '<a class="alt-file" href="KPV-Tanakh.epub?v=2" download="KPV-Tanakh.epub"><span>Apple Books edition</span><small>EPUB · 4 MB</small></a></div>');
+      '<a class="alt-file" href="KPV-Reader.html?v=6" download="KPV-Reader.html"><span>Reader for computers</span><small>HTML · 9 MB</small></a>'+
+      '<a class="alt-file" href="KPV-Tanakh.epub?v=3" download="KPV-Tanakh.epub"><span>Apple Books edition</span><small>EPUB · 4 MB</small></a></div>');
     $('#saveAll').onclick=download;
     selectPhone(android?'android':'apple');
     for(const button of all('[data-phone]'))button.onclick=()=>selectPhone(button.dataset.phone);

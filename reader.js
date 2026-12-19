@@ -18,8 +18,10 @@ function valid(b,n,v){
   return b&&Number.isInteger(n)&&n>=b.start&&n<=end(b)&&
     (v===undefined||Number.isInteger(v)&&v>0&&v<=b.counts[n-b.start]);
 }
+// Old shared links and saved places use the same chapter numbers as Isaiah.
+const canonicalHash=hash=>String(hash).replace(/^#\/ISA[12]\//,'#/ISA/');
 function parse(hash){
-  const parts=String(hash).match(/^#\/([A-Z0-9]+)\/(\d+)(?:\/(\d+))?$/);
+  const parts=canonicalHash(hash).match(/^#\/([A-Z0-9]+)\/(\d+)(?:\/(\d+))?$/);
   if(!parts)return;
   const b=books.find(i=>i.code===parts[1]), n=+parts[2], v=parts[3]===undefined?undefined:+parts[3];
   if(valid(b,n,v))return {b,n,v};
@@ -128,7 +130,6 @@ function search(){
     const hits=books.filter(b=>{
       const names=[b.title,b.he,b.code,b.title.replace(/^[12] /,''),b.he.replace(/ [אב]$/,'')];
       if(b.code==='SNG')names.push('Song of Solomon');
-      if(b.code.startsWith('ISA'))names.push('isaiah');
       return names.some(s=>clean(s).startsWith(query))&&(!match||query&&valid(b,n,v));
     });
     results.innerHTML=hits.map(b=>match?'<a class="book" href="'+url(b,n,v)+'">'+label(b,n,v)+icon('down')+'</a>':bookRow(b)).join('')||
@@ -163,7 +164,7 @@ $('#prefs').onclick=()=>{
   all('.option').forEach(btn=>btn.onclick=()=>{settings[btn.dataset.setting]=btn.textContent;refresh()});
   refresh();
 };
-const marks=new Set(read('marks',[]).filter(parse));
+const marks=new Set(read('marks',[]).map(canonicalHash).filter(parse));
 function updateMark(btn){
   const saved=marks.has(btn.dataset.path),{v}=parse(btn.dataset.path);
   btn.setAttribute('aria-pressed',saved);
@@ -239,6 +240,7 @@ async function route(){
     return;
   }
   const {b,n,v}=current;
+  if(hash!==canonicalHash(hash))history.replaceState(null,'',url(b,n,v));
   group(b.group);
   document.title=label(b,n,v)+' · KPV';
   navigate(b,n);
