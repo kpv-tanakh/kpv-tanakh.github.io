@@ -162,8 +162,8 @@ const kpvLocal=(()=>{
       tip+'<p id="saveStatus" role="status"></p><progress id="saveProgress" aria-label="Saving chapters" hidden></progress>'+
       '<a class="solid" id="readLocal" hidden></a><button id="saveAll" class="solid"></button>'+
       '<h3>Download a file</h3>'+
-      '<a class="alt-file" href="KPV-Reader.html?v=6" download="KPV-Reader.html"><span>Reader for computers</span><small>HTML · 9 MB</small></a>'+
-      '<a class="alt-file" href="KPV-Tanakh.epub?v=3" download="KPV-Tanakh.epub"><span>Apple Books edition</span><small>EPUB · 4 MB</small></a></div>');
+      '<a class="alt-file" href="KPV-Reader.html?v=7" download="KPV-Reader.html"><span>Reader for computers</span><small>HTML · 9 MB</small></a>'+
+      '<a class="alt-file" href="KPV-Tanakh.epub?v=4" download="KPV-Tanakh.epub"><span>Apple Books edition</span><small>EPUB · 4 MB</small></a></div>');
     $('#saveAll').onclick=download;
     selectPhone(android?'android':'apple');
     for(const button of all('[data-phone]'))button.onclick=()=>selectPhone(button.dataset.phone);

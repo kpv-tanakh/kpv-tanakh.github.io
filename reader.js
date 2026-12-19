@@ -42,10 +42,11 @@ function show(title,html,focus){
 $('#dismiss').onclick=()=>panel.close();
 // Share only the public homepage, even from a bookmark or the downloaded reader.
 const publicLink=$('meta[property="og:url"]').content;
+const readerTitle=$('meta[property="og:title"]').content;
 $('#shareKpv').onclick=async()=>{
   if(typeof navigator.share==='function'){
     try{
-      await navigator.share({title:'The Tanakh (KPV)',url:publicLink});
+      await navigator.share({title:readerTitle,url:publicLink});
       return;
     }catch(error){
       if(error.name==='AbortError')return;
@@ -76,7 +77,7 @@ panel.addEventListener('click',e=>{
   }
 });
 $('#cover').onclick=()=>{
-  show('The Tanakh (KPV)','<img id="largeCover" alt="The green and gold KPV cover">');
+  show($('.edition').textContent,'<img id="largeCover" alt="The green and gold KPV cover">');
   $('#largeCover').src=$('#cover img').src;
 };
 $('#about').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#description').classList.toggle('expanded'));
@@ -228,7 +229,7 @@ async function route(){
   $('#allbooks').classList.toggle('active',!current);
   window.scrollTo(0,0);
   if(!current){
-    document.title='The Tanakh (KPV)';
+    document.title=readerTitle;
     const last=parse(read('last',''));
     if(last){
       $('#resume').href=url(last.b,last.n,last.v);

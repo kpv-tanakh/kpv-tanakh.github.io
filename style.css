@@ -57,6 +57,8 @@ h1,h2,h3{font:normal 2rem/1.15 var(--serif);color:var(--green);letter-spacing:-.
 .offline-box .alt-file span{text-decoration:underline;text-underline-offset:3px}
 .offline-box h3{font-size:1.2rem;margin:22px 0 8px}
 .headline{align-self:end}
+.permissions{grid-column:1/-1;border-top:1px solid var(--line);padding-top:17px;margin:18px 0 -18px;text-align:center;color:var(--green);font:1.03rem/1.5 var(--serif);text-wrap:balance}
+.headline .edition{font:normal clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--serif);color:var(--green);margin:5px 0 10px;letter-spacing:-.015em}
 h1{font-size:clamp(2.6rem,4.3vw,3.65rem);letter-spacing:-.04em}
 .headline h2{font-size:clamp(1.28rem,2vw,1.6rem);color:var(--gold);margin:6px 0 19px;letter-spacing:-.012em}
 #description{font:1.09rem/1.48 var(--serif);max-width:78ch;align-self:start}
@@ -153,6 +155,8 @@ dialog::backdrop{background:#061c19a3}
  .intro{grid-template-columns:min(26%,130px) 1fr;column-gap:6%;padding:28px 0 30px}
  #cover{grid-row:auto;width:100%}
  .headline{align-self:center}
+ .permissions{font-size:1rem;padding-top:13px;margin:23px 0 -8px}
+ .headline .edition{font-size:clamp(1rem,4.5vw,1.36rem);margin:5px 0}
  h1{font-size:clamp(1.55rem,6vw,2.5rem)}
  .headline h2{font-size:clamp(1.04rem,4.3vw,1.25rem);margin:8px 0 4px;line-height:1.25}
  #about{display:flex;align-items:center;color:var(--green);font-size:.88rem;min-height:40px;gap:4px}

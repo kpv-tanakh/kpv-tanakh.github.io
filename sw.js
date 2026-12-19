@@ -1,8 +1,8 @@
 'use strict';
 // The reader shell is small. Chapters are saved separately, only on request.
-const cacheName='kpv-shell-6';
-const shell=['./','style.css?v=5','catalog.js?v=6','offline.js?v=6','reader.js?v=6',
-  'app.webmanifest','cover.jpg','kpv-180.png','kpv-192.png','kpv-512.png'];
+const cacheName='kpv-shell-7';
+const shell=['./','style.css?v=7','catalog.js?v=6','offline.js?v=7','reader.js?v=7',
+  'app.webmanifest?v=7','cover.jpg','kpv-180.png','kpv-192.png','kpv-512.png'];
 const base=self.registration.scope;
 const files=new Set(shell.map(path=>new URL(path,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
