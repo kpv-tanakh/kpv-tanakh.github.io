@@ -30,8 +30,18 @@ h1,h2,h3{font:normal 2rem/1.15 var(--serif);color:var(--green);letter-spacing:-.
 #cover:before{position:absolute;content:'';inset:0;border-radius:inherit;background:linear-gradient(90deg,#0004,transparent 1%,#ffffff1c 2%,#0003 3.5%,transparent 4.5%)}
 #cover img{display:block;border-radius:inherit;width:100%;height:auto}
 .download{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:500;font-size:.95rem;color:var(--green);min-height:44px;grid-column:1;justify-self:center;margin-top:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
-.download span{font-size:.86rem;font-weight:400;color:var(--muted)}
-@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download{grid-row:3;align-self:start;flex-wrap:wrap;gap:4px 8px}.download span{width:100%;text-align:center}}
+.download small{font-size:.86rem;font-weight:400;color:var(--muted)}
+@media(min-width:761px){.intro{grid-template-rows:auto auto auto}#description{grid-row:2/4;grid-column:2}#cover{align-self:end}.download{grid-row:3;align-self:start;flex-wrap:wrap;gap:4px 8px}.download small{width:100%;text-align:center}}
+.download{text-decoration:none}
+#downloadTitle{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+#panelBody .offline-main{margin:0 0 16px;color:var(--ink)}
+.offline-box .solid{display:block;width:100%;margin:12px 0;min-height:48px}
+.offline-box progress{width:100%;height:16px;accent-color:var(--green)}
+.offline-box .phone-tip{padding:13px 15px;margin:14px 0;border-left:3px solid var(--accent);background:var(--wash);font-size:.96rem}
+.offline-box .alt-file{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border-top:1px solid var(--line);color:var(--green);min-height:52px;padding:10px 0}
+.alt-file small{font-size:.88rem;color:var(--muted)}
+.offline-box .alt-file span{text-decoration:underline;text-underline-offset:3px}
+.offline-box h3{font-size:1.2rem;margin:22px 0 8px}
 .headline{align-self:end}
 h1{font-size:clamp(2.6rem,4.3vw,3.65rem);letter-spacing:-.04em}
 .headline h2{font-size:clamp(1.28rem,2vw,1.6rem);color:var(--gold);margin:6px 0 19px;letter-spacing:-.012em}

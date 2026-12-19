@@ -44,7 +44,10 @@ panel.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
   }
 });
-$('#cover').onclick=()=>show('The Tanakh (KPV)','<img src="cover.jpg" alt="The green and gold KPV cover">');
+$('#cover').onclick=()=>{
+  show('The Tanakh (KPV)','<img id="largeCover" alt="The green and gold KPV cover">');
+  $('#largeCover').src=$('#cover img').src;
+};
 $('#about').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#description').classList.toggle('expanded'));
 function bookRow(b){
   return '<button class="book" data-book="'+b.code+'">'+b.title+'<span lang="he" dir="rtl">'+b.he+'</span>'+icon('down')+'</button>';
@@ -212,9 +215,12 @@ async function route(){
   verses.setAttribute('aria-busy','true');
   verses.textContent='Loading chapter…';
   try{
-    const response=await fetch('text/'+b.code+'/'+n+'.json');
-    if(!response.ok)throw Error();
-    const rows=await response.json();
+    let rows=await kpvLocal.get(b.code+'/'+n);
+    if(!rows){
+      const response=await fetch('text/'+b.code+'/'+n+'.json');
+      if(!response.ok)throw Error();
+      rows=await response.json();
+    }
     if(token!==serial)return;
     if(!Array.isArray(rows)||rows.length!==b.counts[n-b.start])throw Error();
     render(b,n,v,rows);
@@ -227,4 +233,5 @@ async function route(){
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);
+kpvLocal.init();
 route();

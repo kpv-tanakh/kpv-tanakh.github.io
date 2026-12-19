@@ -10,9 +10,10 @@
 <link rel="apple-touch-icon" href="kpv-180.png">
 <link rel="icon" href="kpv-192.png">
 <link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="style.css">
-<script defer src="catalog.js"></script>
-<script defer src="reader.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="catalog.js?v=3"></script>
+<script defer src="offline.js?v=3"></script>
+<script defer src="reader.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -45,7 +46,7 @@
 <p>This edition divides Isaiah into two books. <strong>1 Isaiah</strong> contains chapters 1–39, and <strong>2 Isaiah</strong> contains chapters 40–66. Chapter and verse numbers follow the Hebrew edition.</p>
 <p class="purpose"><strong>The purpose of the KPV is to allow the text to speak for itself.</strong></p>
 </div>
-<a class="download" href="KPV-Tanakh.epub?v=2" download="KPV-Tanakh.epub"><svg aria-hidden="true"><use href="#openbook"/></svg>Download the KPV <span>EPUB · 4.0 MB</span></a>
+<button class="download" id="downloads" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#openbook"/></svg><span id="downloadTitle">Download the KPV</span><small id="downloadHint">Read offline</small></button>
 </div>
 </section>
 <section class="wrap" id="library" aria-label="Books of the Tanakh">
