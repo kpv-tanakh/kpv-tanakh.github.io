@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Tanakh (KPV)</title>
+<meta name="description" content="Read the KPV Tanakh one chapter at a time, with each Hebrew verse followed by its p’shat English translation.">
+<meta name="theme-color" content="#0c3836">
+<meta name="apple-mobile-web-app-title" content="KPV">
+<link rel="apple-touch-icon" href="kpv-180.png">
+<link rel="icon" href="kpv-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="openbook" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5 3.4 1.5 4v15c4-1 7-.5 10.5 1.5C15.5 18.5 19 18 22.5 19V4C19 3.4 15 3.8 12 6v14.5"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.4L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header><nav class="bar wrap" aria-label="Main">
+<a href="#home" class="logo" aria-label="KPV home"><svg><use href="#openbook"/></svg>KPV</a>
+<a class="nav-item" id="allbooks" href="#books">Books</a>
+<button class="nav-item" id="saved" aria-label="Bookmarks"><svg><use href="#mark"/></svg><span>Bookmarks</span></button>
+<button id="find" aria-label="Find a book or passage"><svg><use href="#search"/></svg><span>Find a book or passage</span><kbd>/</kbd></button>
+<button id="prefs" aria-label="Reading settings" title="Reading settings">Aa</button>
+</nav></header>
+<main id="home">
+<section class="hero">
+<div class="wrap intro">
+<button id="cover" aria-label="View the KPV cover"><img src="cover.jpg" width="760" height="1140" alt="KPV, The Tanakh"></button>
+<div class="headline">
+<h1>The Tanakh (KPV)</h1>
+<h2>Hebrew text and p’shat English translation</h2>
+<button id="about" aria-expanded="false" aria-controls="description">About this translation <svg><use href="#down"/></svg></button>
+</div>
+<div id="description">
+<p>Each verse pairs the Masoretic text of the <a href="https://ebible.org/hebwlc/" target="_blank" rel="noopener">Westminster Leningrad Codex</a> with a p’shat English study translation. The original includes Biblical Aramaic passages.</p>
+<p>The KPV follows p’shat, the plain sense of the text. Its aim is to convey what the biblical authors said without imposing the beliefs of any religious tradition on their words. The wording and grammar of the original Hebrew and Aramaic, together with the historical and literary context of each passage, guide the translation.</p>
+<p>The divine name <bdi lang="he">יהוה</bdi> appears as Yehaweh in English.</p>
+<p>This edition divides Isaiah into two books. <strong>1 Isaiah</strong> contains chapters 1–39, and <strong>2 Isaiah</strong> contains chapters 40–66. Chapter and verse numbers follow the Hebrew edition.</p>
+<p class="purpose"><strong>The purpose of the KPV is to allow the text to speak for itself.</strong></p>
+</div>
+<a class="download" href="KPV-Tanakh.epub" download="KPV-Tanakh.epub"><svg aria-hidden="true"><use href="#openbook"/></svg>Download the KPV <span>EPUB · 3.9 MB</span></a>
+</div>
+</section>
+<section class="wrap" id="library" aria-label="Books of the Tanakh">
+<div class="library-top"><h2>Books of the Tanakh</h2><div class="rule"></div><a id="resume" href="#/GEN/1">Start reading</a></div>
+<div id="tabs" aria-label="Sections"></div>
+<div id="groups"></div>
+</section>
+</main>
+<main id="reader" hidden>
+<div class="readingbar">
+<nav class="readingWidth paging" aria-label="Chapter navigation">
+<a class="prev">Previous</a>
+<button id="pick"><span></span><svg><use href="#down"/></svg></button>
+<a class="next">Next</a>
+</nav>
+</div>
+<article class="readingWidth">
+<div id="chapterTitle"></div>
+<div id="verses" aria-busy="false"></div>
+<nav class="paging bottom" aria-label="End of chapter"><a class="prev">Previous</a><a href="#books">Books</a><a class="next">Next</a></nav>
+</article>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+<div class="panelHead"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div id="panelBody"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
